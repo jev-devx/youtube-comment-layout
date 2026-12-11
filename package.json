@@ -1,0 +1,16 @@
+{
+  "name": "youtube-comment-layout",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:content": "vite build --mode content",
+    "build:popup": "vite build --mode popup",
+    "build": "npm run build:content && npm run build:popup",
+    "test": "npm run build:content && node --test"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "vite": "^7.3.1"
+  }
+}
