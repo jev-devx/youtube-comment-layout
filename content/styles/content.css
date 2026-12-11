@@ -1,0 +1,159 @@
+#ycl-sticky-root {
+  position: sticky;
+  top: 72px;
+  height: max(240px, calc(100dvh - 80px));
+  z-index: 10;
+}
+
+#ycl-layout-root,
+#ycl-side {
+  height: 100%;
+  min-width: 0;
+}
+
+#ycl-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#ycl-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 12px;
+  color-scheme: light;
+}
+
+:is(html, ytd-app)[dark] #ycl-tabs {
+  color-scheme: dark;
+}
+
+#ycl-tabs button {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  min-height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--yt-spec-text-primary, CanvasText);
+  cursor: pointer;
+}
+
+#ycl-tabs button[hidden] {
+  display: none;
+}
+
+#ycl-tabs button:hover {
+  background: #e5e5e5;
+  color: #000;
+}
+
+#ycl-tabs button[aria-pressed="true"] {
+  background: #ff2a2a;
+  color: #fff;
+}
+
+#ycl-tabs svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+#ycl-panels {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.ycl-panel {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ycl-panel[inert] {
+  display: none !important;
+}
+
+#ycl-panel-related {
+  contain: paint;
+}
+
+#ycl-panel-related > * {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#ycl-panel-chapters > ytd-engagement-panel-section-list-renderer {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+}
+
+#ycl-panel-playlist :is(ytd-playlist-panel-renderer, yt-playlist-panel-renderer) {
+  max-width: none;
+}
+
+#ycl-panel-playlist ytd-playlist-panel-video-renderer:is([selected], [aria-selected="true"]) {
+  background: var(--yt-spec-10-percent-layer, #8883);
+  box-shadow: inset 2px 0 #ff2a2a;
+}
+
+[data-ycl-chat-pinned] {
+  position: fixed !important;
+  inset: var(--ycl-chat-top) auto auto var(--ycl-chat-left) !important;
+  width: var(--ycl-chat-width) !important;
+  height: var(--ycl-chat-height) !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  z-index: 1000;
+}
+
+[data-ycl-chat-pinned] ytd-live-chat-frame,
+ytd-live-chat-frame[data-ycl-chat-pinned]:not([collapsed]) {
+  height: var(--ycl-chat-height) !important;
+}
+
+ytd-live-chat-frame[data-ycl-chat-inactive] {
+  position: absolute !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+
+html[data-ycl-left="1"] :is(ytd-watch-flexy, ytd-watch-grid) #columns {
+  display: flex;
+}
+
+html[data-ycl-left="1"] :is(ytd-watch-flexy, ytd-watch-grid) #columns > #primary {
+  order: 2;
+}
+
+html[data-ycl-left="1"] :is(ytd-watch-flexy, ytd-watch-grid) #columns > #secondary {
+  order: 1;
+  padding: 12px 0 0 16px !important;
+}
+
+html[data-ycl-ambient-off="1"] :is(ytd-watch-flexy, ytd-watch-grid)
+  :is(#ambient, #cinematics, #cinematic-container, .ytp-ambient, .ytp-cinematics) {
+  display: none !important;
+}
+
+.ycl-mute-hit {
+  background: #ff3b30 !important;
+  color: #fff !important;
+  padding: 0 4px !important;
+}
